@@ -1,0 +1,439 @@
+Total: 75000
+Train: 52500 | Val: 11250 | Test: 11250
+2026-03-03 17:51:50.614062: I tensorflow/core/platform/cpu_feature_guard.cc:193] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  AVX AVX2
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.     
+2026-03-03 17:51:51.082593: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1616] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 5446 MB memory:  -> device: 0, name: NVIDIA GeForce RTX 4060 Laptop GPU, pci bus id: 0000:01:00.0, compute capability: 8.9
+Model: "ELA_SRM_CustomCNN"
+__________________________________________________________________________________________________
+ Layer (type)                   Output Shape         Param #     Connected to                   
+
+==================================================================================================
+ ela_in (InputLayer)            [(None, 224, 224, 3  0           []                             
+
+                                )]                                                              
+
+                                                                                                
+
+ srm_in (InputLayer)            [(None, 224, 224, 1  0           []                             
+
+                                )]                                                              
+
+                                                                                                
+
+ ela_b1_conv (Conv2D)           (None, 224, 224, 32  864         ['ela_in[0][0]']               
+
+                                )                                                               
+
+                                                                                                
+
+ srm_b1_conv (Conv2D)           (None, 224, 224, 32  288         ['srm_in[0][0]']               
+
+                                )                                                               
+
+                                                                                                
+
+ ela_b1_bn (BatchNormalization)  (None, 224, 224, 32  128        ['ela_b1_conv[0][0]']          
+
+                                )                                                               
+
+                                                                                                
+
+ srm_b1_bn (BatchNormalization)  (None, 224, 224, 32  128        ['srm_b1_conv[0][0]']          
+
+                                )                                                               
+
+                                                                                                
+
+ ela_b1_relu (ReLU)             (None, 224, 224, 32  0           ['ela_b1_bn[0][0]']            
+
+                                )                                                               
+
+                                                                                                
+
+ srm_b1_relu (ReLU)             (None, 224, 224, 32  0           ['srm_b1_bn[0][0]']            
+
+                                )                                                               
+
+                                                                                                
+
+ ela_b2_conv (Conv2D)           (None, 224, 224, 32  9216        ['ela_b1_relu[0][0]']          
+
+                                )                                                               
+
+                                                                                                
+
+ srm_b2_conv (Conv2D)           (None, 224, 224, 32  9216        ['srm_b1_relu[0][0]']          
+
+                                )                                                               
+
+                                                                                                
+
+ ela_b2_bn (BatchNormalization)  (None, 224, 224, 32  128        ['ela_b2_conv[0][0]']          
+
+                                )                                                               
+
+                                                                                                
+
+ srm_b2_bn (BatchNormalization)  (None, 224, 224, 32  128        ['srm_b2_conv[0][0]']          
+
+                                )                                                               
+
+                                                                                                
+
+ ela_b2_relu (ReLU)             (None, 224, 224, 32  0           ['ela_b2_bn[0][0]']            
+
+                                )                                                               
+
+                                                                                                
+
+ srm_b2_relu (ReLU)             (None, 224, 224, 32  0           ['srm_b2_bn[0][0]']            
+
+                                )                                                               
+
+                                                                                                
+
+ ela_p1 (MaxPooling2D)          (None, 112, 112, 32  0           ['ela_b2_relu[0][0]']          
+
+                                )                                                               
+
+                                                                                                
+
+ srm_p1 (MaxPooling2D)          (None, 112, 112, 32  0           ['srm_b2_relu[0][0]']          
+
+                                )                                                               
+
+                                                                                                
+
+ ela_b3_conv (Conv2D)           (None, 112, 112, 64  18432       ['ela_p1[0][0]']               
+
+                                )                                                               
+
+                                                                                                
+
+ srm_b3_conv (Conv2D)           (None, 112, 112, 64  18432       ['srm_p1[0][0]']               
+
+                                )                                                               
+
+                                                                                                
+
+ ela_b3_bn (BatchNormalization)  (None, 112, 112, 64  256        ['ela_b3_conv[0][0]']          
+
+                                )                                                               
+
+                                                                                                
+
+ srm_b3_bn (BatchNormalization)  (None, 112, 112, 64  256        ['srm_b3_conv[0][0]']          
+
+                                )                                                               
+
+                                                                                                
+
+ ela_b3_relu (ReLU)             (None, 112, 112, 64  0           ['ela_b3_bn[0][0]']            
+
+                                )                                                               
+
+                                                                                                
+
+ srm_b3_relu (ReLU)             (None, 112, 112, 64  0           ['srm_b3_bn[0][0]']            
+
+                                )                                                               
+
+                                                                                                
+
+ ela_b4_conv (Conv2D)           (None, 112, 112, 64  36864       ['ela_b3_relu[0][0]']          
+
+                                )                                                               
+
+                                                                                                
+
+ srm_b4_conv (Conv2D)           (None, 112, 112, 64  36864       ['srm_b3_relu[0][0]']          
+
+                                )                                                               
+
+                                                                                                
+
+ ela_b4_bn (BatchNormalization)  (None, 112, 112, 64  256        ['ela_b4_conv[0][0]']          
+
+                                )                                                               
+
+                                                                                                
+
+ srm_b4_bn (BatchNormalization)  (None, 112, 112, 64  256        ['srm_b4_conv[0][0]']          
+
+                                )                                                               
+
+                                                                                                
+
+ ela_b4_relu (ReLU)             (None, 112, 112, 64  0           ['ela_b4_bn[0][0]']            
+
+                                )                                                               
+
+                                                                                                
+
+ srm_b4_relu (ReLU)             (None, 112, 112, 64  0           ['srm_b4_bn[0][0]']            
+
+                                )                                                               
+
+                                                                                                
+
+ ela_p2 (MaxPooling2D)          (None, 56, 56, 64)   0           ['ela_b4_relu[0][0]']          
+
+                                                                                                
+
+ srm_p2 (MaxPooling2D)          (None, 56, 56, 64)   0           ['srm_b4_relu[0][0]']          
+
+                                                                                                
+
+ ela_b5_conv (Conv2D)           (None, 56, 56, 128)  73728       ['ela_p2[0][0]']               
+
+                                                                                                
+
+ srm_b5_conv (Conv2D)           (None, 56, 56, 128)  73728       ['srm_p2[0][0]']               
+
+                                                                                                
+
+ ela_b5_bn (BatchNormalization)  (None, 56, 56, 128)  512        ['ela_b5_conv[0][0]']          
+
+                                                                                                
+
+ srm_b5_bn (BatchNormalization)  (None, 56, 56, 128)  512        ['srm_b5_conv[0][0]']          
+
+                                                                                                
+
+ ela_b5_relu (ReLU)             (None, 56, 56, 128)  0           ['ela_b5_bn[0][0]']            
+
+                                                                                                
+
+ srm_b5_relu (ReLU)             (None, 56, 56, 128)  0           ['srm_b5_bn[0][0]']            
+
+                                                                                                
+
+ ela_b6_conv (Conv2D)           (None, 56, 56, 128)  147456      ['ela_b5_relu[0][0]']          
+
+                                                                                                
+
+ srm_b6_conv (Conv2D)           (None, 56, 56, 128)  147456      ['srm_b5_relu[0][0]']          
+
+                                                                                                
+
+ ela_b6_bn (BatchNormalization)  (None, 56, 56, 128)  512        ['ela_b6_conv[0][0]']          
+
+                                                                                                
+
+ srm_b6_bn (BatchNormalization)  (None, 56, 56, 128)  512        ['srm_b6_conv[0][0]']          
+
+                                                                                                
+
+ ela_b6_relu (ReLU)             (None, 56, 56, 128)  0           ['ela_b6_bn[0][0]']            
+
+                                                                                                
+
+ srm_b6_relu (ReLU)             (None, 56, 56, 128)  0           ['srm_b6_bn[0][0]']            
+
+                                                                                                
+
+ ela_p3 (MaxPooling2D)          (None, 28, 28, 128)  0           ['ela_b6_relu[0][0]']          
+
+                                                                                                
+
+ srm_p3 (MaxPooling2D)          (None, 28, 28, 128)  0           ['srm_b6_relu[0][0]']          
+
+                                                                                                
+
+ ela_b7_conv (Conv2D)           (None, 28, 28, 192)  221184      ['ela_p3[0][0]']               
+
+                                                                                                
+
+ srm_b7_conv (Conv2D)           (None, 28, 28, 192)  221184      ['srm_p3[0][0]']               
+
+                                                                                                
+
+ ela_b7_bn (BatchNormalization)  (None, 28, 28, 192)  768        ['ela_b7_conv[0][0]']          
+
+                                                                                                
+
+ srm_b7_bn (BatchNormalization)  (None, 28, 28, 192)  768        ['srm_b7_conv[0][0]']          
+
+                                                                                                
+
+ ela_b7_relu (ReLU)             (None, 28, 28, 192)  0           ['ela_b7_bn[0][0]']            
+
+                                                                                                
+
+ srm_b7_relu (ReLU)             (None, 28, 28, 192)  0           ['srm_b7_bn[0][0]']            
+
+                                                                                                
+
+ ela_gap (GlobalAveragePooling2  (None, 192)         0           ['ela_b7_relu[0][0]']          
+
+ D)                                                                                             
+
+                                                                                                
+
+ srm_gap (GlobalAveragePooling2  (None, 192)         0           ['srm_b7_relu[0][0]']          
+
+ D)                                                                                             
+
+                                                                                                
+
+ fusion_concat (Concatenate)    (None, 384)          0           ['ela_gap[0][0]',              
+
+                                                                  'srm_gap[0][0]']              
+
+                                                                                                
+
+ fc1 (Dense)                    (None, 256)          98560       ['fusion_concat[0][0]']        
+
+                                                                                                
+
+ drop1 (Dropout)                (None, 256)          0           ['fc1[0][0]']                  
+
+                                                                                                
+
+ fc2 (Dense)                    (None, 128)          32896       ['drop1[0][0]']                
+
+                                                                                                
+
+ drop2 (Dropout)                (None, 128)          0           ['fc2[0][0]']                  
+
+                                                                                                
+
+ pred (Dense)                   (None, 5)            645         ['drop2[0][0]']                
+
+                                                                                                
+
+==================================================================================================
+Total params: 1,152,133
+Trainable params: 1,149,573
+Non-trainable params: 2,560
+2026-03-03 17:51:53.874513: E tensorflow/core/platform/windows/subprocess.cc:287] Call to CreateProcess failed. Error code: 2, command: '"ptxas.exe" "--version"'       
+2026-03-03 17:51:53.876814: W tensorflow/stream_executor/gpu/asm_compiler.cc:80] Couldn't get ptxas version string: INTERNAL: Couldn't invoke ptxas.exe --version       
+2026-03-03 17:51:53.881570: E tensorflow/core/platform/windows/subprocess.cc:287] Call to CreateProcess failed. Error code: 2, command: '"ptxas.exe" "C:\Users\ACER\AppData\Local\Temp\/tempfile-BANE-2afc-26396-64c1d8a0920b7" "-o" "C:\Users\ACER\AppData\Local\Temp\/tempfile-BANE-2afc-26396-64c1d8a092324" "-arch=sm_89" "--warn-on-spills"'
+2026-03-03 17:51:53.888107: W tensorflow/stream_executor/gpu/redzone_allocator.cc:314] INTERNAL: Failed to launch ptxas
+Relying on driver to perform ptx compilation.
+Modify $PATH to customize ptxas location.
+This message will be only logged once.
+2026-03-03 17:51:54.772698: I tensorflow/stream_executor/cuda/cuda_blas.cc:1614] TensorFloat-32 will be used for the matrix multiplication. This will only be logged once.
+3282/3282 [==============================] - ETA: 0s - loss: 1.2330 - accuracy: 0.4163  
+Epoch 1: val_accuracy improved from -inf to 0.40613, saving model to P:\Minor_Defence\Tampered_Final_Project\outputs\models\best_custom_cnn.keras
+3282/3282 [==============================] - 569s 172ms/step - loss: 1.2330 - accuracy: 0.4163 - val_loss: 1.2350 - val_accuracy: 0.4061 - lr: 0.0010
+Epoch 2/40
+3281/3282 [============================>.] - ETA: 0s - loss: 1.0643 - accuracy: 0.4885   
+Epoch 2: val_accuracy did not improve from 0.40613
+3282/3282 [==============================] - 561s 171ms/step - loss: 1.0643 - accuracy: 0.4884 - val_loss: 3.6979 - val_accuracy: 0.2540 - lr: 0.0010
+Epoch 3/40
+3281/3282 [============================>.] - ETA: 0s - loss: 0.9546 - accuracy: 0.5634   
+Epoch 3: val_accuracy improved from 0.40613 to 0.53751, saving model to P:\Minor_Defence\Tampered_Final_Project\outputs\models\best_custom_cnn.keras
+3282/3282 [==============================] - 565s 172ms/step - loss: 0.9546 - accuracy: 0.5634 - val_loss: 1.0394 - val_accuracy: 0.5375 - lr: 0.0010
+Epoch 4/40
+3281/3282 [============================>.] - ETA: 0s - loss: 0.8130 - accuracy: 0.6347   
+Epoch 4: val_accuracy improved from 0.53751 to 0.57333, saving model to P:\Minor_Defence\Tampered_Final_Project\outputs\models\best_custom_cnn.keras
+3282/3282 [==============================] - 557s 170ms/step - loss: 0.8130 - accuracy: 0.6347 - val_loss: 1.1145 - val_accuracy: 0.5733 - lr: 0.0010
+Epoch 5/40
+3281/3282 [============================>.] - ETA: 0s - loss: 0.7325 - accuracy: 0.6638   
+Epoch 5: val_accuracy improved from 0.57333 to 0.60044, saving model to P:\Minor_Defence\Tampered_Final_Project\outputs\models\best_custom_cnn.keras
+3282/3282 [==============================] - 551s 168ms/step - loss: 0.7326 - accuracy: 0.6638 - val_loss: 0.9000 - val_accuracy: 0.6004 - lr: 0.0010
+Epoch 6/40
+3281/3282 [============================>.] - ETA: 0s - loss: 0.6803 - accuracy: 0.6831   
+Epoch 6: val_accuracy improved from 0.60044 to 0.64400, saving model to P:\Minor_Defence\Tampered_Final_Project\outputs\models\best_custom_cnn.keras
+3282/3282 [==============================] - 553s 169ms/step - loss: 0.6802 - accuracy: 0.6832 - val_loss: 0.7854 - val_accuracy: 0.6440 - lr: 0.0010
+Epoch 7/40
+3281/3282 [============================>.] - ETA: 0s - loss: 0.6498 - accuracy: 0.6978   
+Epoch 7: val_accuracy did not improve from 0.64400
+3282/3282 [==============================] - 547s 167ms/step - loss: 0.6498 - accuracy: 0.6978 - val_loss: 1.8498 - val_accuracy: 0.5510 - lr: 0.0010
+Epoch 8/40
+3281/3282 [============================>.] - ETA: 0s - loss: 0.6170 - accuracy: 0.7138   
+Epoch 8: val_accuracy improved from 0.64400 to 0.70640, saving model to P:\Minor_Defence\Tampered_Final_Project\outputs\models\best_custom_cnn.keras
+3282/3282 [==============================] - 550s 168ms/step - loss: 0.6171 - accuracy: 0.7138 - val_loss: 0.6264 - val_accuracy: 0.7064 - lr: 0.0010
+Epoch 9/40
+3281/3282 [============================>.] - ETA: 0s - loss: 0.5906 - accuracy: 0.7258   
+Epoch 9: val_accuracy did not improve from 0.70640
+3282/3282 [==============================] - 545s 166ms/step - loss: 0.5906 - accuracy: 0.7258 - val_loss: 0.9004 - val_accuracy: 0.6485 - lr: 0.0010
+Epoch 10/40
+3281/3282 [============================>.] - ETA: 0s - loss: 0.5668 - accuracy: 0.7443   
+Epoch 10: val_accuracy improved from 0.70640 to 0.74791, saving model to P:\Minor_Defence\Tampered_Final_Project\outputs\models\best_custom_cnn.keras
+3282/3282 [==============================] - 545s 166ms/step - loss: 0.5668 - accuracy: 0.7443 - val_loss: 0.5861 - val_accuracy: 0.7479 - lr: 0.0010
+Epoch 11/40
+3281/3282 [============================>.] - ETA: 0s - loss: 0.5426 - accuracy: 0.7558   
+Epoch 11: val_accuracy did not improve from 0.74791
+3282/3282 [==============================] - 550s 167ms/step - loss: 0.5426 - accuracy: 0.7558 - val_loss: 0.7019 - val_accuracy: 0.6884 - lr: 0.0010
+Epoch 12/40
+3281/3282 [============================>.] - ETA: 0s - loss: 0.5259 - accuracy: 0.7668   
+Epoch 12: val_accuracy did not improve from 0.74791
+3282/3282 [==============================] - 550s 168ms/step - loss: 0.5259 - accuracy: 0.7668 - val_loss: 0.7385 - val_accuracy: 0.7028 - lr: 0.0010
+Epoch 13/40
+3281/3282 [============================>.] - ETA: 0s - loss: 0.5029 - accuracy: 0.7781   
+Epoch 13: val_accuracy did not improve from 0.74791
+
+Epoch 13: ReduceLROnPlateau reducing learning rate to 0.0005000000237487257.
+3282/3282 [==============================] - 553s 168ms/step - loss: 0.5028 - accuracy: 0.7781 - val_loss: 1.1411 - val_accuracy: 0.6423 - lr: 0.0010
+Epoch 14/40
+3281/3282 [============================>.] - ETA: 0s - loss: 0.4502 - accuracy: 0.8019   
+Epoch 14: val_accuracy improved from 0.74791 to 0.79902, saving model to P:\Minor_Defence\Tampered_Final_Project\outputs\models\best_custom_cnn.keras
+3282/3282 [==============================] - 546s 166ms/step - loss: 0.4502 - accuracy: 0.8018 - val_loss: 0.4721 - val_accuracy: 0.7990 - lr: 5.0000e-04
+Epoch 15/40
+3281/3282 [============================>.] - ETA: 0s - loss: 0.4317 - accuracy: 0.8107   
+Epoch 15: val_accuracy did not improve from 0.79902
+3282/3282 [==============================] - 552s 168ms/step - loss: 0.4317 - accuracy: 0.8107 - val_loss: 0.5854 - val_accuracy: 0.7565 - lr: 5.0000e-04
+Epoch 16/40
+3281/3282 [============================>.] - ETA: 0s - loss: 0.4182 - accuracy: 0.8181   
+Epoch 16: val_accuracy did not improve from 0.79902
+3282/3282 [==============================] - 545s 166ms/step - loss: 0.4181 - accuracy: 0.8181 - val_loss: 0.5358 - val_accuracy: 0.7762 - lr: 5.0000e-04
+Epoch 17/40
+3281/3282 [============================>.] - ETA: 0s - loss: 0.4041 - accuracy: 0.8235   
+Epoch 17: val_accuracy did not improve from 0.79902
+
+Epoch 17: ReduceLROnPlateau reducing learning rate to 0.0002500000118743628.
+3282/3282 [==============================] - 549s 167ms/step - loss: 0.4042 - accuracy: 0.8235 - val_loss: 0.5051 - val_accuracy: 0.7827 - lr: 5.0000e-04
+Epoch 18/40
+3281/3282 [============================>.] - ETA: 0s - loss: 0.3700 - accuracy: 0.8392   
+Epoch 18: val_accuracy did not improve from 0.79902
+3282/3282 [==============================] - 545s 166ms/step - loss: 0.3700 - accuracy: 0.8393 - val_loss: 0.4610 - val_accuracy: 0.7967 - lr: 2.5000e-04
+Epoch 19/40
+3281/3282 [============================>.] - ETA: 0s - loss: 0.3511 - accuracy: 0.8476   
+Epoch 19: val_accuracy did not improve from 0.79902
+3282/3282 [==============================] - 545s 166ms/step - loss: 0.3511 - accuracy: 0.8476 - val_loss: 0.4728 - val_accuracy: 0.7977 - lr: 2.5000e-04
+Epoch 20/40
+3281/3282 [============================>.] - ETA: 0s - loss: 0.3423 - accuracy: 0.8523   
+Epoch 20: val_accuracy did not improve from 0.79902
+3282/3282 [==============================] - 542s 165ms/step - loss: 0.3423 - accuracy: 0.8523 - val_loss: 0.5038 - val_accuracy: 0.7968 - lr: 2.5000e-04
+Epoch 21/40
+3281/3282 [============================>.] - ETA: 0s - loss: 0.3308 - accuracy: 0.8568   
+Epoch 21: val_accuracy did not improve from 0.79902
+
+Epoch 21: ReduceLROnPlateau reducing learning rate to 0.0001250000059371814.
+3282/3282 [==============================] - 547s 167ms/step - loss: 0.3308 - accuracy: 0.8567 - val_loss: 0.5927 - val_accuracy: 0.7786 - lr: 2.5000e-04
+Epoch 22/40
+3281/3282 [============================>.] - ETA: 0s - loss: 0.3080 - accuracy: 0.8674   
+Epoch 22: val_accuracy did not improve from 0.79902
+Restoring model weights from the end of the best epoch: 14.
+3282/3282 [==============================] - 545s 166ms/step - loss: 0.3080 - accuracy: 0.8674 - val_loss: 0.5282 - val_accuracy: 0.7936 - lr: 1.2500e-04
+Epoch 22: early stopping
+Training finished.
+(tf) PS P:\Minor_Defence\Tampered_Final_Project> /python -u "p:\Minor_Defence\Tampered_Final_Project\run\03_evaluate.py"
+/python : The term '/python' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was 
+included, verify that the path is correct and try again.
+At line:1 char:1
++ /python -u "p:\Minor_Defence\Tampered_Final_Project\run\03_evaluate.p ...
++ ~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (/python:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+(tf) PS P:\Minor_Defence\Tampered_Final_Project> python -u "p:\Minor_Defence\Tampered_Final_Project\run\03_evaluate.py"
+2026-03-03 21:14:51.101765: I tensorflow/core/platform/cpu_feature_guard.cc:193] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  AVX AVX2
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-03-03 21:14:51.780893: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1616] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 5446 MB memory:  -> device: 0, name: NVIDIA GeForce RTX 4060 Laptop GPU, pci bus id: 0000:01:00.0, compute capability: 8.9
+2026-03-03 21:14:53.260902: I tensorflow/stream_executor/cuda/cuda_dnn.cc:384] Loaded cuDNN version 8100
+2026-03-03 21:14:54.325529: E tensorflow/core/platform/windows/subprocess.cc:287] Call to CreateProcess failed. Error code: 2, command: '"ptxas.exe" "--version"'
+2026-03-03 21:14:54.328363: E tensorflow/core/platform/windows/subprocess.cc:287] Call to CreateProcess failed. Error code: 2, command: '"ptxas.exe" "--version"'       
+2026-03-03 21:14:54.330995: W tensorflow/stream_executor/gpu/asm_compiler.cc:80] Couldn't get ptxas version string: INTERNAL: Couldn't invoke ptxas.exe --version       
+Modify $PATH to customize ptxas location.
+This message will be only logged once.
+2026-03-03 21:14:55.473057: I tensorflow/stream_executor/cuda/cuda_blas.cc:1614] TensorFloat-32 will be used for the matrix multiplication. This will only be logged once.
+=== TEST METRICS ===
+Accuracy   : 0.8023
+F1 (macro) : 0.8039
+AUC macro  : 0.9579981120489052
+AUC micro  : 0.9712535328395061
+
+Saved outputs in: P:\Minor_Defence\Tampered_Final_Project\outputs\eval

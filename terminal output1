@@ -1,0 +1,353 @@
+(tf) PS P:\Minor_Defence\Tampered_Final_Project> python -u "p:\Minor_Defence\Tampered_Final_Project\run\02_train.py"
+Total: 75000
+Train: 52500 | Val: 11250 | Test: 11250
+2026-03-03 22:07:33.449123: I tensorflow/core/platform/cpu_feature_guard.cc:193] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  AVX AVX2
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-03-03 22:07:33.887357: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1616] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 5446 MB memory:  -> device: 0, name: NVIDIA GeForce RTX 4060 Laptop GPU, pci bus id: 0000:01:00.0, compute capability: 8.9
+Model: "ELA_SRM_CustomCNN"
+__________________________________________________________________________________________________
+ Layer (type)                   Output Shape         Param #     Connected to
+==================================================================================================
+ ela_in (InputLayer)            [(None, 224, 224, 3  0           []
+                                )]
+
+ srm_in (InputLayer)            [(None, 224, 224, 1  0           []
+                                )]
+
+ ela_b1_conv (Conv2D)           (None, 224, 224, 48  1296        ['ela_in[0][0]']
+                                )
+
+ srm_b1_conv (Conv2D)           (None, 224, 224, 48  432         ['srm_in[0][0]']
+                                )
+
+ ela_b1_bn (BatchNormalization)  (None, 224, 224, 48  192        ['ela_b1_conv[0][0]']
+                                )
+
+ srm_b1_bn (BatchNormalization)  (None, 224, 224, 48  192        ['srm_b1_conv[0][0]']
+                                )
+
+ ela_b1_relu (ReLU)             (None, 224, 224, 48  0           ['ela_b1_bn[0][0]']
+                                )
+
+ srm_b1_relu (ReLU)             (None, 224, 224, 48  0           ['srm_b1_bn[0][0]']
+                                )
+
+ ela_b2_conv (Conv2D)           (None, 224, 224, 48  20736       ['ela_b1_relu[0][0]']
+                                )
+
+ srm_b2_conv (Conv2D)           (None, 224, 224, 48  20736       ['srm_b1_relu[0][0]']
+                                )
+
+ ela_b2_bn (BatchNormalization)  (None, 224, 224, 48  192        ['ela_b2_conv[0][0]']
+                                )
+
+ srm_b2_bn (BatchNormalization)  (None, 224, 224, 48  192        ['srm_b2_conv[0][0]']
+                                )
+
+ ela_b2_relu (ReLU)             (None, 224, 224, 48  0           ['ela_b2_bn[0][0]']
+                                )
+
+ srm_b2_relu (ReLU)             (None, 224, 224, 48  0           ['srm_b2_bn[0][0]']
+                                )
+
+ ela_p1 (MaxPooling2D)          (None, 112, 112, 48  0           ['ela_b2_relu[0][0]']
+                                )
+
+ srm_p1 (MaxPooling2D)          (None, 112, 112, 48  0           ['srm_b2_relu[0][0]']
+                                )
+
+ ela_b3_conv (Conv2D)           (None, 112, 112, 96  41472       ['ela_p1[0][0]']
+                                )
+
+ srm_b3_conv (Conv2D)           (None, 112, 112, 96  41472       ['srm_p1[0][0]']
+                                )
+
+ ela_b3_bn (BatchNormalization)  (None, 112, 112, 96  384        ['ela_b3_conv[0][0]']
+                                )
+
+ srm_b3_bn (BatchNormalization)  (None, 112, 112, 96  384        ['srm_b3_conv[0][0]']
+                                )
+
+ ela_b3_relu (ReLU)             (None, 112, 112, 96  0           ['ela_b3_bn[0][0]']
+                                )
+
+ srm_b3_relu (ReLU)             (None, 112, 112, 96  0           ['srm_b3_bn[0][0]']
+                                )
+
+ ela_b4_conv (Conv2D)           (None, 112, 112, 96  82944       ['ela_b3_relu[0][0]']
+                                )
+
+ srm_b4_conv (Conv2D)           (None, 112, 112, 96  82944       ['srm_b3_relu[0][0]']
+                                )
+
+ ela_b4_bn (BatchNormalization)  (None, 112, 112, 96  384        ['ela_b4_conv[0][0]']
+                                )
+
+ srm_b4_bn (BatchNormalization)  (None, 112, 112, 96  384        ['srm_b4_conv[0][0]']
+                                )
+
+ ela_b4_relu (ReLU)             (None, 112, 112, 96  0           ['ela_b4_bn[0][0]']
+                                )
+
+ srm_b4_relu (ReLU)             (None, 112, 112, 96  0           ['srm_b4_bn[0][0]']
+                                )
+
+ ela_p2 (MaxPooling2D)          (None, 56, 56, 96)   0           ['ela_b4_relu[0][0]']
+
+ srm_p2 (MaxPooling2D)          (None, 56, 56, 96)   0           ['srm_b4_relu[0][0]']
+
+ ela_b5_conv (Conv2D)           (None, 56, 56, 192)  165888      ['ela_p2[0][0]']
+
+ srm_b5_conv (Conv2D)           (None, 56, 56, 192)  165888      ['srm_p2[0][0]']
+
+ ela_b5_bn (BatchNormalization)  (None, 56, 56, 192)  768        ['ela_b5_conv[0][0]']
+
+ srm_b5_bn (BatchNormalization)  (None, 56, 56, 192)  768        ['srm_b5_conv[0][0]']
+
+ ela_b5_relu (ReLU)             (None, 56, 56, 192)  0           ['ela_b5_bn[0][0]']
+
+ srm_b5_relu (ReLU)             (None, 56, 56, 192)  0           ['srm_b5_bn[0][0]']
+
+ ela_b6_conv (Conv2D)           (None, 56, 56, 192)  331776      ['ela_b5_relu[0][0]']
+
+ srm_b6_conv (Conv2D)           (None, 56, 56, 192)  331776      ['srm_b5_relu[0][0]']
+
+ ela_b6_bn (BatchNormalization)  (None, 56, 56, 192)  768        ['ela_b6_conv[0][0]']
+
+ srm_b6_bn (BatchNormalization)  (None, 56, 56, 192)  768        ['srm_b6_conv[0][0]']
+
+ ela_b6_relu (ReLU)             (None, 56, 56, 192)  0           ['ela_b6_bn[0][0]']
+
+ srm_b6_relu (ReLU)             (None, 56, 56, 192)  0           ['srm_b6_bn[0][0]']
+
+ ela_p3 (MaxPooling2D)          (None, 28, 28, 192)  0           ['ela_b6_relu[0][0]']
+
+ srm_p3 (MaxPooling2D)          (None, 28, 28, 192)  0           ['srm_b6_relu[0][0]']
+
+ ela_b7_conv (Conv2D)           (None, 28, 28, 288)  497664      ['ela_p3[0][0]']
+
+ srm_b7_conv (Conv2D)           (None, 28, 28, 288)  497664      ['srm_p3[0][0]']
+
+ ela_b7_bn (BatchNormalization)  (None, 28, 28, 288)  1152       ['ela_b7_conv[0][0]']
+
+ srm_b7_bn (BatchNormalization)  (None, 28, 28, 288)  1152       ['srm_b7_conv[0][0]']
+
+ ela_b7_relu (ReLU)             (None, 28, 28, 288)  0           ['ela_b7_bn[0][0]']
+
+ srm_b7_relu (ReLU)             (None, 28, 28, 288)  0           ['srm_b7_bn[0][0]']
+
+ ela_gap (GlobalAveragePooling2  (None, 288)         0           ['ela_b7_relu[0][0]']
+ D)
+
+ srm_gap (GlobalAveragePooling2  (None, 288)         0           ['srm_b7_relu[0][0]']
+ D)
+
+ fusion_concat (Concatenate)    (None, 576)          0           ['ela_gap[0][0]',
+                                                                  'srm_gap[0][0]']
+
+ fc1 (Dense)                    (None, 256)          147712      ['fusion_concat[0][0]']
+
+ drop1 (Dropout)                (None, 256)          0           ['fc1[0][0]']
+
+ fc2 (Dense)                    (None, 128)          32896       ['drop1[0][0]']
+
+ drop2 (Dropout)                (None, 128)          0           ['fc2[0][0]']
+
+ pred (Dense)                   (None, 5)            645         ['drop2[0][0]']
+
+==================================================================================================
+Total params: 2,471,621
+Trainable params: 2,467,781
+Non-trainable params: 3,840
+__________________________________________________________________________________________________
+Epoch 1/50
+2026-03-03 22:07:35.825168: I tensorflow/stream_executor/cuda/cuda_dnn.cc:384] Loaded cuDNN version 8100
+2026-03-03 22:07:36.503549: E tensorflow/core/platform/windows/subprocess.cc:287] Call to CreateProcess failed. Error code: 2, command: '"ptxas.exe" "--version"'
+2026-03-03 22:07:36.506773: E tensorflow/core/platform/windows/subprocess.cc:287] Call to CreateProcess failed. Error code: 2, command: '"ptxas.exe" "--version"'       
+sm_compiler.cc:80] Couldn't get ptxas version string: INTERNAL: Couldn't invoke ptxas.exe --version
+2026-03-03 22:07:36.513487: E tensorflow/core/platform/windows/subprocess.cc:287] Call to CreateProcess failed. Error code: 2, command: '"ptxas.exe" "C:\Users\ACER\AppData\Local\Temp\/tempfile-BANE-46c0-6812-64c211c871809" "-o" "C:\Users\ACER\AppData\Local\Temp\/tempfile-BANE-46c0-6812-64c211c871ea4" "-arch=sm_89" "--warn-on-spills"'
+2026-03-03 22:07:36.518927: W tensorflow/stream_executor/gpu/redzone_allocator.cc:314] INTERNAL: Failed to launch ptxas     
+Relying on driver to perform ptx compilation.
+Modify $PATH to customize ptxas location.
+This message will be only logged once.
+2026-03-03 22:07:37.553267: I tensorflow/stream_executor/cuda/cuda_blas.cc:1614] TensorFloat-32 will be used for the matrix multiplication. This will only be logged once.
+   2/3282 [..............................] - ETA: 14:02 - loss   3/3282 [..............................] - ETA: 14:00 - loss   4/3282 [..............................] - ETA: 13:59 - loss   5/3282 [..............................] - ETA: 13:59 - loss   6/3282 [..............................] - ETA: 13:57 - loss   7/3282 [..............................] - ETA: 13:56 - loss   8/3282 [..............................] - ETA: 13:55 - loss   9/3282 [..............................] - ETA: 13:55 - loss  10/3282 [..............................] - ETA: 13:55 - loss  11/3282 [..............................] - ETA: 13:54 - loss  12/3282 [..............................] - ETA: 13:54 - loss  13/3282 [..............................] - ETA: 13:53 - loss  14/3282 [..............................] - ETA: 13:53 - loss  15/3282 [..............................] - ETA: 13:53 - loss  16/3282 [..............................] - ETA: 13:53 - loss  17/3282 [..............................] - ETA: 13:52 - loss  18/3282 [..............................] - ETA: 13:52 - loss  19/3282 [..............................] - ETA: 13:52 - loss  20/3282 [..............................] - ETA: 13:52 - loss  21/3282 [..............................] - ETA: 13:52 - loss  22/3282 [..............................] - ETA: 13:51 - loss  23/3282 [..............................] - ETA: 13:51 - loss  24/3282 [..............................] - ETA: 13:53 - loss  25/3282 [..............................] - ETA: 13:54 - loss  26/3282 [..............................] - ETA: 13:54 - loss  27/3282 [..............................] - ETA: 13:54 - loss  28/3282 [.....3282/3282 [==============================] - ETA: 0s - loss: 1.2621 - accuracy: 0.4429   
+Epoch 1: val_accuracy improved from -inf to 0.42613, saving model to P:\Minor_Defence\Tampered_Final_Project\outputs1\models1\best_custom_cnn1.keras
+3282/3282 [==============================] - 891s 270ms/step - loss: 1.2621 - accuracy: 0.4429 - val_loss: 1.2344 - val_accuracy: 0.4261 - lr: 3.0000e-04
+Epoch 2/50
+3282/3282 [==============================] - ETA: 0s - loss: 1.0703 - accuracy: 0.5582   
+Epoch 2: val_accuracy improved from 0.42613 to 0.52062, saving model to P:\Minor_Defence\Tampered_Final_Project\outputs1\models1\best_custom_cnn1.keras
+3282/3282 [==============================] - 876s 267ms/step - loss: 1.0703 - accuracy: 0.5582 - val_loss: 1.2924 - val_accuracy: 0.5206 - lr: 3.0000e-04
+Epoch 3/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.9366 - accuracy: 0.6316   
+Epoch 3: val_accuracy improved from 0.52062 to 0.53129, saving model to P:\Minor_Defence\Tampered_Final_Project\outputs1\models1\best_custom_cnn1.keras
+3282/3282 [==============================] - 877s 267ms/step - loss: 0.9366 - accuracy: 0.6316 - val_loss: 1.1970 - val_accuracy: 0.5313 - lr: 3.0000e-04
+Epoch 4/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.8581 - accuracy: 0.6711   
+Epoch 4: val_accuracy improved from 0.53129 to 0.56622, saving model to P:\Minor_Defence\Tampered_Final_Project\outputs1\models1\best_custom_cnn1.keras
+3282/3282 [==============================] - 877s 267ms/step - loss: 0.8581 - accuracy: 0.6711 - val_loss: 1.1836 - val_accuracy: 0.5662 - lr: 3.0000e-04
+Epoch 5/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.8174 - accuracy: 0.6878   
+Epoch 5: val_accuracy improved from 0.56622 to 0.60364, saving model to P:\Minor_Defence\Tampered_Final_Project\outputs1\models1\best_custom_cnn1.keras
+3282/3282 [==============================] - 877s 267ms/step - loss: 0.8174 - accuracy: 0.6878 - val_loss: 0.9836 - val_accuracy: 0.6036 - lr: 3.0000e-04
+Epoch 6/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.7892 - accuracy: 0.7022   
+Epoch 6: val_accuracy did not improve from 0.60364
+3282/3282 [==============================] - 876s 267ms/step - loss: 0.7892 - accuracy: 0.7022 - val_loss: 1.5427 - val_accuracy: 0.5749 - lr: 3.0000e-04
+Epoch 7/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.7658 - accuracy: 0.7154   
+Epoch 7: val_accuracy did not improve from 0.60364
+3282/3282 [==============================] - 876s 267ms/step - loss: 0.7658 - accuracy: 0.7154 - val_loss: 1.2916 - val_accuracy: 0.5290 - lr: 3.0000e-04
+Epoch 8/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.7427 - accuracy: 0.7303   
+Epoch 8: val_accuracy improved from 0.60364 to 0.61973, saving model to P:\Minor_Defence\Tampered_Final_Project\outputs1\models1\best_custom_cnn1.keras
+
+Epoch 8: ReduceLROnPlateau reducing learning rate to 0.0001500000071246177.
+3282/3282 [==============================] - 877s 267ms/step - loss: 0.7427 - accuracy: 0.7303 - val_loss: 1.0534 - val_accuracy: 0.6197 - lr: 3.0000e-04
+Epoch 9/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.6907 - accuracy: 0.7599   
+Epoch 9: val_accuracy did not improve from 0.61973
+3282/3282 [==============================] - 877s 267ms/step - loss: 0.6907 - accuracy: 0.7599 - val_loss: 1.2518 - val_accuracy: 0.6153 - lr: 1.5000e-04
+Epoch 10/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.6704 - accuracy: 0.7749   
+Epoch 10: val_accuracy improved from 0.61973 to 0.75138, saving model to P:\Minor_Defence\Tampered_Final_Project\outputs1\models1\best_custom_cnn1.keras
+3282/3282 [==============================] - 877s 267ms/step - loss: 0.6704 - accuracy: 0.7749 - val_loss: 0.7279 - val_accuracy: 0.7514 - lr: 1.5000e-04
+Epoch 11/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.6527 - accuracy: 0.7850   
+Epoch 11: val_accuracy did not improve from 0.75138
+3282/3282 [==============================] - 876s 267ms/step - loss: 0.6527 - accuracy: 0.7850 - val_loss: 0.7838 - val_accuracy: 0.7262 - lr: 1.5000e-04
+Epoch 12/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.6359 - accuracy: 0.7953   
+Epoch 12: val_accuracy did not improve from 0.75138
+3282/3282 [==============================] - 877s 267ms/step - loss: 0.6359 - accuracy: 0.7953 - val_loss: 1.0131 - val_accuracy: 0.6556 - lr: 1.5000e-04
+Epoch 13/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.6223 - accuracy: 0.8041   
+Epoch 13: val_accuracy did not improve from 0.75138
+
+Epoch 13: ReduceLROnPlateau reducing learning rate to 7.500000356230885e-05.
+3282/3282 [==============================] - 877s 267ms/step - loss: 0.6223 - accuracy: 0.8041 - val_loss: 0.7820 - val_accuracy: 0.7474 - lr: 1.5000e-04
+Epoch 14/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.5784 - accuracy: 0.8262   
+Epoch 14: val_accuracy improved from 0.75138 to 0.77227, saving model to P:\Minor_Defence\Tampered_Final_Project\outputs1\models1\best_custom_cnn1.keras
+3282/3282 [==============================] - 877s 267ms/step - loss: 0.5784 - accuracy: 0.8262 - val_loss: 0.6971 - val_accuracy: 0.7723 - lr: 7.5000e-05
+Epoch 15/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.5615 - accuracy: 0.8346   
+Epoch 15: val_accuracy did not improve from 0.77227
+3282/3282 [==============================] - 877s 267ms/step - loss: 0.5615 - accuracy: 0.8346 - val_loss: 0.7305 - val_accuracy: 0.7559 - lr: 7.5000e-05
+Epoch 16/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.5462 - accuracy: 0.8423   
+Epoch 16: val_accuracy did not improve from 0.77227
+3282/3282 [==============================] - 876s 267ms/step - loss: 0.5462 - accuracy: 0.8423 - val_loss: 0.7574 - val_accuracy: 0.7524 - lr: 7.5000e-05
+Epoch 17/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.5321 - accuracy: 0.8494   
+Epoch 17: val_accuracy did not improve from 0.77227
+
+Epoch 17: ReduceLROnPlateau reducing learning rate to 3.7500001781154424e-05.
+3282/3282 [==============================] - 878s 268ms/step - loss: 0.5321 - accuracy: 0.8494 - val_loss: 0.7297 - val_accuracy: 0.7721 - lr: 7.5000e-05
+Epoch 18/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.5038 - accuracy: 0.8666   
+Epoch 18: val_accuracy improved from 0.77227 to 0.78800, saving model to P:\Minor_Defence\Tampered_Final_Project\outputs1\models1\best_custom_cnn1.keras
+3282/3282 [==============================] - 877s 267ms/step - loss: 0.5038 - accuracy: 0.8666 - val_loss: 0.6796 - val_accuracy: 0.7880 - lr: 3.7500e-05
+Epoch 19/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.4911 - accuracy: 0.8708   
+Epoch 19: val_accuracy did not improve from 0.78800
+3282/3282 [==============================] - 877s 267ms/step - loss: 0.4911 - accuracy: 0.8708 - val_loss: 0.7040 - val_accuracy: 0.7784 - lr: 3.7500e-05
+Epoch 20/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.4828 - accuracy: 0.8774   
+Epoch 20: val_accuracy did not improve from 0.78800
+3282/3282 [==============================] - 876s 267ms/step - loss: 0.4828 - accuracy: 0.8774 - val_loss: 0.7552 - val_accuracy: 0.7633 - lr: 3.7500e-05
+Epoch 21/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.4751 - accuracy: 0.8805   
+Epoch 21: val_accuracy did not improve from 0.78800
+
+Epoch 21: ReduceLROnPlateau reducing learning rate to 1.8750000890577212e-05.
+3282/3282 [==============================] - 877s 267ms/step - loss: 0.4751 - accuracy: 0.8805 - val_loss: 0.7943 - val_accuracy: 0.7660 - lr: 3.7500e-05
+Epoch 22/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.4585 - accuracy: 0.8897   
+Epoch 22: val_accuracy did not improve from 0.78800
+3282/3282 [==============================] - 877s 267ms/step - loss: 0.4585 - accuracy: 0.8897 - val_loss: 0.7130 - val_accuracy: 0.7824 - lr: 1.8750e-05
+Epoch 23/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.4527 - accuracy: 0.8931   
+Epoch 23: val_accuracy did not improve from 0.78800
+3282/3282 [==============================] - 877s 267ms/step - loss: 0.4527 - accuracy: 0.8931 - val_loss: 0.7476 - val_accuracy: 0.7718 - lr: 1.8750e-05
+Epoch 24/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.4500 - accuracy: 0.8961   
+Epoch 24: val_accuracy improved from 0.78800 to 0.78809, saving model to P:\Minor_Defence\Tampered_Final_Project\outputs1\models1\best_custom_cnn1.keras
+
+Epoch 24: ReduceLROnPlateau reducing learning rate to 9.375000445288606e-06.
+3282/3282 [==============================] - 877s 267ms/step - loss: 0.4500 - accuracy: 0.8961 - val_loss: 0.7325 - val_accuracy: 0.7881 - lr: 1.8750e-05
+Epoch 25/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.4403 - accuracy: 0.8992   
+Epoch 25: val_accuracy did not improve from 0.78809
+3282/3282 [==============================] - 877s 267ms/step - loss: 0.4403 - accuracy: 0.8992 - val_loss: 0.7273 - val_accuracy: 0.7835 - lr: 9.3750e-06
+Epoch 26/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.4366 - accuracy: 0.9034   
+Epoch 26: val_accuracy did not improve from 0.78809
+3282/3282 [==============================] - 877s 267ms/step - loss: 0.4366 - accuracy: 0.9034 - val_loss: 0.7183 - val_accuracy: 0.7858 - lr: 9.3750e-06
+Epoch 27/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.4333 - accuracy: 0.9048   
+Epoch 27: val_accuracy did not improve from 0.78809
+
+Epoch 27: ReduceLROnPlateau reducing learning rate to 4.687500222644303e-06.
+3282/3282 [==============================] - 877s 267ms/step - loss: 0.4333 - accuracy: 0.9048 - val_loss: 0.7428 - val_accuracy: 0.7805 - lr: 9.3750e-06
+Epoch 28/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.4283 - accuracy: 0.9084   
+Epoch 28: val_accuracy improved from 0.78809 to 0.78853, saving model to P:\Minor_Defence\Tampered_Final_Project\outputs1\models1\best_custom_cnn1.keras
+3282/3282 [==============================] - 877s 267ms/step - loss: 0.4283 - accuracy: 0.9084 - val_loss: 0.7209 - val_accuracy: 0.7885 - lr: 4.6875e-06
+Epoch 29/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.4270 - accuracy: 0.9086   
+Epoch 29: val_accuracy improved from 0.78853 to 0.79022, saving model to P:\Minor_Defence\Tampered_Final_Project\outputs1\models1\best_custom_cnn1.keras
+3282/3282 [==============================] - 877s 267ms/step - loss: 0.4270 - accuracy: 0.9086 - val_loss: 0.7186 - val_accuracy: 0.7902 - lr: 4.6875e-06
+Epoch 30/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.4245 - accuracy: 0.9098   
+Epoch 30: val_accuracy improved from 0.79022 to 0.79156, saving model to P:\Minor_Defence\Tampered_Final_Project\outputs1\models1\best_custom_cnn1.keras
+
+Epoch 30: ReduceLROnPlateau reducing learning rate to 2.3437501113221515e-06.
+3282/3282 [==============================] - 877s 267ms/step - loss: 0.4245 - accuracy: 0.9098 - val_loss: 0.7214 - val_accuracy: 0.7916 - lr: 4.6875e-06
+Epoch 31/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.4230 - accuracy: 0.9103   
+Epoch 31: val_accuracy did not improve from 0.79156
+3282/3282 [==============================] - 877s 267ms/step - loss: 0.4230 - accuracy: 0.9103 - val_loss: 0.7246 - val_accuracy: 0.7902 - lr: 2.3438e-06
+Epoch 32/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.4228 - accuracy: 0.9115   
+Epoch 32: val_accuracy did not improve from 0.79156
+3282/3282 [==============================] - 877s 267ms/step - loss: 0.4228 - accuracy: 0.9115 - val_loss: 0.7221 - val_accuracy: 0.7898 - lr: 2.3438e-06
+Epoch 33/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.4186 - accuracy: 0.9134   
+Epoch 33: val_accuracy did not improve from 0.79156
+
+Epoch 33: ReduceLROnPlateau reducing learning rate to 1.1718750556610757e-06.
+3282/3282 [==============================] - 877s 267ms/step - loss: 0.4186 - accuracy: 0.9134 - val_loss: 0.7250 - val_accuracy: 0.7905 - lr: 2.3438e-06
+Epoch 34/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.4204 - accuracy: 0.9127   
+Epoch 34: val_accuracy did not improve from 0.79156
+3282/3282 [==============================] - 877s 267ms/step - loss: 0.4204 - accuracy: 0.9127 - val_loss: 0.7244 - val_accuracy: 0.7900 - lr: 1.1719e-06
+Epoch 35/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.4201 - accuracy: 0.9120   
+Epoch 35: val_accuracy did not improve from 0.79156
+3282/3282 [==============================] - 877s 267ms/step - loss: 0.4201 - accuracy: 0.9120 - val_loss: 0.7243 - val_accuracy: 0.7903 - lr: 1.1719e-06
+Epoch 36/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.4195 - accuracy: 0.9130   
+Epoch 36: val_accuracy did not improve from 0.79156
+
+Epoch 36: ReduceLROnPlateau reducing learning rate to 1e-06.
+3282/3282 [==============================] - 877s 267ms/step - loss: 0.4195 - accuracy: 0.9130 - val_loss: 0.7260 - val_accuracy: 0.7895 - lr: 1.1719e-06
+Epoch 37/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.4189 - accuracy: 0.9132   
+Epoch 37: val_accuracy did not improve from 0.79156
+3282/3282 [==============================] - 877s 267ms/step - loss: 0.4189 - accuracy: 0.9132 - val_loss: 0.7252 - val_accuracy: 0.7900 - lr: 1.0000e-06
+Epoch 38/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.4192 - accuracy: 0.9133   
+Epoch 38: val_accuracy did not improve from 0.79156
+3282/3282 [==============================] - 900s 274ms/step - loss: 0.4192 - accuracy: 0.9133 - val_loss: 0.7259 - val_accuracy: 0.7892 - lr: 1.0000e-06
+Epoch 39/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.4169 - accuracy: 0.9144   
+Epoch 39: val_accuracy did not improve from 0.79156
+3282/3282 [==============================] - 903s 275ms/step - loss: 0.4169 - accuracy: 0.9144 - val_loss: 0.7248 - val_accuracy: 0.7901 - lr: 1.0000e-06
+Epoch 40/50
+3282/3282 [==============================] - ETA: 0s - loss: 0.4166 - accuracy: 0.9155   
+Epoch 40: val_accuracy did not improve from 0.79156
+Restoring model weights from the end of the best epoch: 30.
+3282/3282 [==============================] - 903s 275ms/step - loss: 0.4166 - accuracy: 0.9155 - val_loss: 0.7269 - val_accuracy: 0.7895 - lr: 1.0000e-06
+Epoch 40: early stopping
+Training finished.
